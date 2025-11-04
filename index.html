@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Embriologia & Desenvolvimento Fetal</title>
+  <meta name="description" content="Site educativo sobre embriologia e desenvolvimento fetal: conceitos, exemplos, aplicações e galeria."/>
+  <style>
+    :root{
+      --bg:#fbf8fb;
+      --panel:#ffffff;
+      --soft:#fff7fb;
+      --accent:#c84b6a;
+      --accent-2:#fbe8f0;
+      --muted:#7f5f67;
+      --text:#3b2329;
+      --glass:rgba(200,75,106,0.06);
+      --radius:14px;
+      --card-shadow: 0 12px 30px rgba(58,34,41,0.06);
+      --hover-shadow: 0 14px 42px rgba(58,34,41,0.09);
+      --maxw:1150px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      font-size:16px;
+      padding:28px 18px;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto}
+
+    header.site-hero {
+      background: linear-gradient(135deg, #fff, #fff0f6);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav.top-nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav.top-nav a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.25s ease;
+    }
+
+    nav.top-nav a:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    #aplicacoes ol {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+    }
+
+    #aplicacoes ol li {
+    margin-bottom: 8px;
+    }
+
+    /* LAYOUT PRINCIPAL */
+    main.main-grid{
+      display:grid;
+      grid-template-columns:01fr 360px;
+      gap:26px;
+      align-items:start;
+    }
+    @media(max-width:980px){
+      main.main-grid{grid-template-columns:1fr;padding:0 6px}
+    }
+
+    .card{
+      background:var(--panel);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 22px rgba(58,34,41,0.04);
+      border:1px solid rgba(200,75,106,0.04);
+    }
+    .card h2{margin-top:0;color:var(--accent);font-size:1.25rem}
+    .muted{color:var(--muted)}
+    .content-stack{display:flex;flex-direction:column;gap:18px}
+
+    /* Fases / exemplos */
+    .two-col{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:12px;
+      margin-top:10px;
+    }
+    .phase{
+      background:var(--soft);
+      border-radius:10px;
+      padding:12px;
+      transition:transform .18s ease, box-shadow .18s ease;
+      border:1px solid rgba(200,75,106,0.06);
+    }
+    .phase:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--hover-shadow);
+    }
+    .phase h4{margin:0 0 6px 0;color:var(--accent);font-size:1rem}
+    .phase p.muted{margin:0;color:var(--muted);font-size:0.95rem}
+    .phase p.note{margin:6px 0 0 0;color:#6d4b52;font-size:0.9rem}
+
+    .examples-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:12px;margin-top:10px;
+    }
+    .example{
+      background:#fff;border-radius:10px;padding:12px;border:1px solid rgba(0,0,0,0.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .example:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    .example h4{margin:0 0 6px 0;color:var(--accent)}
+    .example p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    .kicker{display:inline-block;font-size:0.82rem;padding:6px 10px;border-radius:10px;background:var(--accent-2);color:var(--accent);font-weight:700}
+
+    .hr{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:14px 0;border-radius:6px}
+
+    /* timeline */
+    .timeline > div{
+      background:linear-gradient(90deg,#fff,#fff7fb);
+      border-left:4px solid var(--accent);
+      padding:12px;border-radius:10px;margin-top:10px;color:var(--muted);font-size:0.95rem;
+      box-shadow:0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    /* gallery */
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;
+    }
+    @media(max-width:880px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.gallery-grid{grid-template-columns:1fr}}
+    .gallery-grid img{
+      width:100%;height:140px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;
+    }
+    .gallery-grid img:hover{
+      transform:translateY(-6px);box-shadow:0 12px 26px rgba(150,60,90,0.08)
+    }
+
+    /* sidebar */
+    aside.sidebar{display:flex;flex-direction:column;gap:16px}
+    .glossary .term{border-radius:10px;padding:12px;margin-top:8px;background:var(--accent-2);border:1px solid rgba(200,75,106,0.04)}
+    .glossary .term h4{margin:0;color:var(--accent)}
+    .glossary .term p{margin:6px 0 0 0;color:var(--muted)}
+
+    /* footer */
+    footer.site-foot{text-align:center;color:var(--muted);font-size:0.95rem;padding:18px 4px;margin-top:26px}
+
+    /* small helpers */
+    .btn {
+      display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700;border:none;background:var(--accent);color:white;text-decoration:none;
+      box-shadow:0 8px 20px rgba(200,75,106,0.12);transition:transform .14s ease,box-shadow .14s ease;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(200,75,106,0.18)}
+    .img-fluid{max-width:100%;height:auto;border-radius:10px}
+
+    @media(max-width:560px){
+      .brand h1{font-size:1.05rem}
+      header.site-hero{padding:18px}
+      nav.top-nav{width:100%;justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+     <header class="site-hero">
+      <div class="brand">
+        <h1>Embriologia & Desenvolvimento Fetal</h1>
+        <p>Explorando a origem da vida — do zigoto ao nascimento.</p>
+      </div>
+      <nav class="top-nav">
+        <a href="#embriologia">Embriologia</a>
+        <a href="#fetal">Desenvolvimento Fetal</a>
+        <a href="#exemplos">Exemplos</a>
+        <a href="#aplicacoes">Aplicações</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+    </header>
+
+
+    <main class="main-grid" role="main">
+      <div class="content-stack">
+
+        <!-- Embriologia -->
+        <section id="embriologia" class="card" aria-labelledby="h-embriologia">
+          <span class="kicker">Embriologia</span>
+          <h2 id="h-embriologia">Conceito de Embriologia</h2>
+          <p>Embriologia é o ramo da biologia que estuda o desenvolvimento do organismo desde a fecundação até o final do período embrionário. Ela analisa eventos celulares, movimentos morfológicos e diferenciação tecidual que estabelecem o plano corporal e os primórdios dos órgãos.</p>
+
+          <div class="hr"></div>
+          <h3>Fases-chave</h3>
+
+          <div class="two-col" aria-hidden="false">
+            <div class="phase">
+              <h4>Fertilização</h4>
+              <p class="muted">União do espermatozoide com o óvulo formando o zigoto — primeira célula do novo ser.</p>
+              <p class="note"><strong>Exemplo:</strong> ativação do zigoto e bloqueio de poliespermia.</p>
+            </div>
+
+            <div class="phase">
+              <h4>Clivagem & Blastocisto</h4>
+              <p class="muted">Divisões rápidas sem crescimento; surgem mórula e blastocisto que se fixará no útero.</p>
+              <p class="note"><strong>Exemplo:</strong> formação da massa interna (embrião) e trofoblasto (placenta).</p>
+            </div>
+
+            <div class="phase">
+              <h4>Gastrulação</h4>
+              <p class="muted">Formação das três camadas germinativas — ectoderma, mesoderma e endoderma.</p>
+              <p class="note"><strong>Exemplo:</strong> migração de células pelo nódulo primitivo.</p>
+            </div>
+
+            <div class="phase">
+              <h4>Neurulação</h4>
+              <p class="muted">Origem do tubo neural a partir da placa neural — base do sistema nervoso central.</p>
+              <p class="note"><strong>Exemplo:</strong> falhas no fechamento causam espinha bífida.</p>
+            </div>
+
+            <div class="phase">
+              <h4>Organogênese</h4>
+              <p class="muted">As camadas germinativas originam órgãos e tecidos durante o período embrionário.</p>
+              <p class="note"><strong>Exemplo:</strong> formação do coração primitivo (3ª–8ª semana).</p>
+            </div>
+
+            <div class="phase">
+              <h4>Teratogênese</h4>
+              <p class="muted">Estudo de agentes que causam malformações e interferem no desenvolvimento normal.</p>
+              <p class="note"><strong>Exemplo:</strong> talidomida pode causar deformações nos membros.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Desenvolvimento fetal -->
+        <section id="fetal" class="card" aria-labelledby="h-fetal">
+          <span class="kicker">Período fetal</span>
+          <h2 id="h-fetal">Conceito de Desenvolvimento Fetal</h2>
+          <p>Desenvolvimento fetal refere-se ao período da 9ª semana até o nascimento. O embrião passa a ser chamado de feto: os órgãos formados continuam a crescer, a se organizar e a adquirir função.</p>
+
+          <div class="hr"></div>
+          <h3>Etapas / Trimestres</h3>
+          <div class="timeline" role="list">
+            <div role="listitem"><strong>1º trimestre:</strong> organogênese e alta sensibilidade a teratógenos.</div>
+            <div role="listitem"><strong>2º trimestre:</strong> crescimento acentuado e desenvolvimento sensorial.</div>
+            <div role="listitem"><strong>3º trimestre:</strong> maturação pulmonar e ganho de peso.</div>
+          </div>
+        </section>
+
+        <!-- Exemplos -->
+        <section id="exemplos" class="card" aria-labelledby="h-exemplos">
+          <span class="kicker">Processos exemplificados</span>
+          <h2 id="h-exemplos">Exemplos de processos</h2>
+
+          <div class="examples-grid">
+            <article class="example">
+              <h4>Neurulação</h4>
+              <p>Formação do tubo neural — base do cérebro e medula espinhal. <strong>Exemplo:</strong> falha no fechamento leva à espinha bífida.</p>
+            </article>
+
+            <article class="example">
+              <h4>Cardiogênese</h4>
+              <p>Formação do coração a partir do tubo cardíaco. <strong>Exemplo:</strong> defeitos no septo interventricular são comuns.</p>
+            </article>
+
+            <article class="example">
+              <h4>Gastrulação</h4>
+              <p>Processo que estabelece as três camadas germinativas. <strong>Exemplo:</strong> formação de endoderma, mesoderma e ectoderma.</p>
+            </article>
+
+            <article class="example">
+              <h4>Organogênese</h4>
+              <p>Formação e diferenciação dos órgãos. <strong>Exemplo:</strong> desenvolvimento do coração e fígado primitivos.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Aplicações -->
+        <section id="aplicacoes" class="card" aria-labelledby="h-aplicacoes">
+          <span class="kicker">Aplicações</span>
+          <h2 id="h-aplicacoes">Aplicações clínicas e científicas</h2>
+          <ol>
+            <li><strong>Diagnóstico pré-natal:</strong> ultrassom e testes genéticos.</li>
+            <li><strong>Reprodução assistida:</strong> FIV e transferência embrionária.</li>
+            <li><strong>Medicina fetal:</strong> correções intrauterinas.</li>
+            <li><strong>Teratologia preventiva:</strong> prevenção de malformações.</li>
+            <li><strong>Pesquisa:</strong> uso de células-tronco embrionárias.</li>
+          </ol>
+        </section>
+
+        <!-- Galeria -->
+        <section id="galeria" class="card" aria-labelledby="h-galeria">
+          <span class="kicker">Fotos</span>
+          <h2 id="h-galeria">Imagens ilustrativas</h2>
+          <div class="gallery-grid" aria-live="polite">
+            <img src="fert.jpg" alt="Fertilização">
+            <img src="desenvolvimento.jpg" alt="Neurulação">
+            <img src="ultra.jpg" alt="Ultrassom fetal">
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-labelledby="h-sidebar">
+        <div class="card glossary" role="complementary" aria-label="Glossário">
+          <h3 id="h-sidebar">Glossário</h3>
+          <div class="term"><h4>Zigoto</h4><p>Célula resultante da fertilização — início do indivíduo.</p></div>
+          <div class="term"><h4>Blastocisto</h4><p>Estrutura pronta para implantação no endométrio.</p></div>
+          <div class="term"><h4>Surfactante</h4><p>Substância que evita o colapso dos alvéolos pulmonares.</p></div>
+        </div>
+
+        <div class="card">
+          <h3>Importância clínica</h3>
+          <p class="muted">Compreender o desenvolvimento embrionário permite prevenir e diagnosticar malformações precocemente.</p>
+          <div style="margin-top:12px">
+            <a href="#aplicacoes" class="btn" aria-label="Ver aplicações">Ver aplicações</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-foot">
+      <small>© 2025 Embriologia — Todos os direitos reservados.</small>
+    </footer>
+  </div>
+</body>
+</html>
